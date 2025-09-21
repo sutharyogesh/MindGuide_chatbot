@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindGuide - Mental Health Support</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/assessment.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
+</head>
+<body data-bs-theme="light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#" data-aos="fade-right">
+                <i class="fas fa-heart text-primary me-2"></i>MindGuide
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item" data-aos="fade-left" data-aos-delay="100">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item" data-aos="fade-left" data-aos-delay="200">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item" data-aos="fade-left" data-aos-delay="300">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item" data-aos="fade-left" data-aos-delay="400">
+                        <div class="theme-toggle ms-2">
+                            <button class="btn btn-outline-primary btn-sm" id="themeToggle" aria-label="Toggle theme">
+                                <i class="fas fa-moon"></i>
+                            </button>
+                        </div>
+                    </li>
+                    <li class="nav-item" data-aos="fade-left" data-aos-delay="500">
+                        <a class="btn btn-primary ms-2" href="/login">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="hero-content">
+                        <h1 class="display-4 fw-bold text-gradient mb-4">
+                            Your Mental Health Companion
+                        </h1>
+                        <p class="lead mb-4">
+                            Get personalized mental health support with our AI-powered chatbot. 
+                            Track your mood, take assessments, and access resources 24/7.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="/chat" class="btn btn-primary btn-lg me-3 mb-2">
+                                <i class="fas fa-comments me-2"></i>Start Chatting
+                            </a>
+                            <a href="/register" class="btn btn-outline-primary btn-lg mb-2">
+                                <i class="fas fa-user-plus me-2"></i>Join Free
+                            </a>
+                        </div>
+                        <div class="mt-4">
+                            <small class="text-muted">
+                                <i class="fas fa-shield-alt me-1"></i>
+                                Anonymous mode available • No judgment • Always here for you
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="hero-image text-center">
+                        <div class="floating-card">
+                            <i class="fas fa-brain fa-8x text-primary mb-4"></i>
+                            <div class="card shadow-lg">
+                                <div class="card-body">
+                                    <h5 class="card-title">AI-Powered Support</h5>
+                                    <p class="card-text">Available 24/7 to listen and help</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="display-5 fw-bold text-gradient">Powerful Features</h2>
+                <p class="lead">Everything you need for mental wellness</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot fa-3x text-primary"></i>
+                        </div>
+                        <h4>AI Chatbot</h4>
+                        <p>Conversational AI trained to provide empathetic mental health support and coping strategies.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line fa-3x text-success"></i>
+                        </div>
+                        <h4>Mood Tracking</h4>
+                        <p>Log your daily mood and visualize trends over time with beautiful interactive charts.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-clipboard-check fa-3x text-warning"></i>
+                        </div>
+                        <h4>Assessments</h4>
+                        <p>Take evidence-based mental health assessments to understand your current state.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-trophy fa-3x text-info"></i>
+                        </div>
+                        <h4>Gamification</h4>
+                        <p>Earn badges and maintain streaks for consistent check-ins and engagement.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-moon fa-3x text-dark"></i>
+                        </div>
+                        <h4>Dark Mode</h4>
+                        <p>Switch between light and dark themes for comfortable viewing anytime.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="600">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-download fa-3x text-secondary"></i>
+                        </div>
+                        <h4>Export Data</h4>
+                        <p>Download your chat history and mood data for personal records or sharing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h2 class="display-5 fw-bold mb-4">About MindGuide</h2>
+                    <p class="lead mb-4">
+                        MindGuide is your personal mental health companion, designed to provide 
+                        support, tracking, and insights for your emotional well-being.
+                    </p>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="stat-item">
+                                <h3 class="text-primary">24/7</h3>
+                                <p class="text-muted">Available Support</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-item">
+                                <h3 class="text-success">100%</h3>
+                                <p class="text-muted">Private & Secure</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="about-image">
+                        <div class="card shadow-lg">
+                            <div class="card-body p-4">
+                                <div class="text-center mb-3">
+                                    <i class="fas fa-quote-left text-primary fa-2x"></i>
+                                </div>
+                                <blockquote class="blockquote text-center">
+                                    <p>"Taking care of your mental health is just as important as taking care of your physical health."</p>
+                                    <footer class="blockquote-footer">MindGuide Philosophy</footer>
+                                </blockquote>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section py-5 bg-primary text-white">
+        <div class="container text-center" data-aos="fade-up">
+            <h2 class="display-5 fw-bold mb-4">Ready to Start Your Journey?</h2>
+            <p class="lead mb-4">Join thousands of users who are taking control of their mental health.</p>
+            <div class="cta-buttons">
+                <a href="/register" class="btn btn-light btn-lg me-3 mb-2">
+                    <i class="fas fa-user-plus me-2"></i>Create Account
+                </a>
+                <a href="/chat" class="btn btn-outline-light btn-lg mb-2">
+                    <i class="fas fa-comments me-2"></i>Try Anonymously
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-heart text-primary me-2"></i>MindGuide
+                    </h5>
+                    <p>Your trusted companion for mental health support and tracking.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 mb-4">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/" class="text-light text-decoration-none">Home</a></li>
+                        <li><a href="/chat" class="text-light text-decoration-none">Chat</a></li>
+                        <a href="/dashboard" class="text-light text-decoration-none">Dashboard</a></li>
+                        <li><a href="/assessment" class="text-light text-decoration-none">Assessment</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h6 class="fw-bold mb-3">Resources</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none">Mental Health Tips</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Crisis Support</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Professional Help</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h6 class="fw-bold mb-3">Crisis Support</h6>
+                    <p class="small">
+                        If you're in crisis, please reach out for help:
+                    </p>
+                    <p class="small mb-1">
+                        <i class="fas fa-phone text-primary me-2"></i>
+                        <strong>National Suicide Prevention Lifeline:</strong><br>
+                        <a href="tel:988" class="text-light">988</a>
+                    </p>
+                    <p class="small">
+                        <i class="fas fa-mobile-alt text-primary me-2"></i>
+                        <strong>Crisis Text Line:</strong><br>
+                        Text HOME to 741741
+                    </p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2024 MindGuide. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/assessment.js') }}"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-bs-theme', currentTheme);
+        updateThemeIcon(currentTheme);
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-bs-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-bs-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+        
+        function updateThemeIcon(theme) {
+            const icon = themeToggle.querySelector('i');
+            if (theme === 'dark') {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+    </script>
+</body>
+</html>

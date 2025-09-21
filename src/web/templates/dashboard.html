@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MindGuide</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/dashboard.css') }}" rel="stylesheet">
+</head>
+<body data-bs-theme="light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-heart text-primary me-2"></i>MindGuide
+            </a>
+            
+            <div class="navbar-nav ms-auto d-flex flex-row">
+                <div class="theme-toggle me-2">
+                    <button class="btn btn-outline-primary btn-sm" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+                <div class="user-menu">
+                    <div class="dropdown">
+                        <button class="btn btn-outline-primary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user me-1"></i>
+                            <span id="username">User</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="/dashboard">
+                                <i class="fas fa-chart-line me-2"></i>Dashboard
+                            </a></li>
+                            <li><a class="dropdown-item" href="/assessment">
+                                <i class="fas fa-clipboard-check me-2"></i>Assessment
+                            </a></li>
+                            <li><a class="dropdown-item" href="/chat">
+                                <i class="fas fa-comments me-2"></i>Chat
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()">
+                                <i class="fas fa-sign-out-alt me-2"></i>Logout
+                            </a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid py-4">
+        <!-- Welcome Section -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="welcome-card" data-aos="fade-up">
+                    <div class="d-flex align-items-center">
+                        <div class="welcome-icon me-3">
+                            <i class="fas fa-sun text-warning fa-2x"></i>
+                        </div>
+                        <div>
+                            <h3 class="mb-1" id="welcomeMessage">Good morning!</h3>
+                            <p class="text-muted mb-0">How are you feeling today?</p>
+                        </div>
+                        <div class="ms-auto">
+                            <button class="btn btn-primary" onclick="showMoodCheckin()">
+                                <i class="fas fa-plus me-2"></i>Log Mood
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="stats-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stats-icon bg-primary">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stats-content">
+                        <h4 id="totalCheckins">0</h4>
+                        <p class="text-muted mb-0">Total Check-ins</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-3">
+                <div class="stats-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stats-icon bg-success">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="stats-content">
+                        <h4 id="avgMood">0.0</h4>
+                        <p class="text-muted mb-0">Avg Mood Score</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-3">
+                <div class="stats-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stats-icon bg-warning">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="stats-content">
+                        <h4 id="currentStreak">0</h4>
+                        <p class="text-muted mb-0">Current Streak</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-3">
+                <div class="stats-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stats-icon bg-info">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stats-content">
+                        <h4 id="lastCheckin">Never</h4>
+                        <p class="text-muted mb-0">Last Check-in</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="row mb-4">
+            <div class="col-lg-8 mb-4">
+                <div class="chart-card" data-aos="fade-up">
+                    <div class="chart-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-line me-2 text-primary"></i>
+                            Mood Trends
+                        </h5>
+                        <div class="chart-controls">
+                            <select class="form-select form-select-sm" id="timeRange">
+                                <option value="7">Last 7 days</option>
+                                <option value="30" selected>Last 30 days</option>
+                                <option value="90">Last 90 days</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="moodChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 mb-4">
+                <div class="chart-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="chart-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-pie me-2 text-success"></i>
+                            Mood Distribution
+                        </h5>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="moodPieChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="row mb-4">
+            <div class="col-lg-8 mb-4">
+                <div class="activity-card" data-aos="fade-up">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-history me-2 text-info"></i>
+                            Recent Activity
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="recentActivity">
+                            <div class="text-center py-4">
+                                <i class="fas fa-spinner fa-spin fa-2x text-muted"></i>
+                                <p class="text-muted mt-2">Loading activity...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 mb-4">
+                <div class="badges-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-trophy me-2 text-warning"></i>
+                            Achievements
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="achievements">
+                            <div class="text-center py-4">
+                                <i class="fas fa-spinner fa-spin fa-2x text-muted"></i>
+                                <p class="text-muted mt-2">Loading achievements...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row">
+            <div class="col-12">
+                <div class="quick-actions-card" data-aos="fade-up">
+                    <h5 class="mb-3">
+                        <i class="fas fa-bolt me-2 text-primary"></i>
+                        Quick Actions
+                    </h5>
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <a href="/chat" class="action-card">
+                                <div class="action-icon bg-primary">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h6>Chat with AI</h6>
+                                    <small class="text-muted">Get support anytime</small>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="/assessment" class="action-card">
+                                <div class="action-icon bg-success">
+                                    <i class="fas fa-clipboard-check"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h6>Take Assessment</h6>
+                                    <small class="text-muted">Evaluate your mental health</small>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="#" class="action-card" onclick="exportData()">
+                                <div class="action-icon bg-warning">
+                                    <i class="fas fa-download"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h6>Export Data</h6>
+                                    <small class="text-muted">Download your data</small>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="#" class="action-card" onclick="showSettings()">
+                                <div class="action-icon bg-info">
+                                    <i class="fas fa-cog"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h6>Settings</h6>
+                                    <small class="text-muted">Manage preferences</small>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mood Checkin Modal -->
+    <div class="modal fade" id="moodCheckinModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-heart me-2 text-primary"></i>
+                        Daily Mood Check-in
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="moodCheckinForm">
+                        <div class="mb-3">
+                            <label class="form-label">How are you feeling today?</label>
+                            <div class="mood-selector">
+                                <button type="button" class="mood-btn" data-mood="happy" data-score="9">
+                                    <i class="fas fa-smile"></i>
+                                    <span>Happy</span>
+                                </button>
+                                <button type="button" class="mood-btn" data-mood="neutral" data-score="7">
+                                    <i class="fas fa-meh"></i>
+                                    <span>Neutral</span>
+                                </button>
+                                <button type="button" class="mood-btn" data-mood="sad" data-score="4">
+                                    <i class="fas fa-frown"></i>
+                                    <span>Sad</span>
+                                </button>
+                                <button type="button" class="mood-btn" data-mood="anxious" data-score="3">
+                                    <i class="fas fa-dizzy"></i>
+                                    <span>Anxious</span>
+                                </button>
+                                <button type="button" class="mood-btn" data-mood="angry" data-score="2">
+                                    <i class="fas fa-angry"></i>
+                                    <span>Angry</span>
+                                </button>
+                            </div>
+                            <input type="hidden" id="selectedMood" name="mood" required>
+                            <input type="hidden" id="selectedScore" name="mood_score" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="moodNotes" class="form-label">Any notes? (optional)</label>
+                            <textarea class="form-control" id="moodNotes" name="notes" rows="3" placeholder="What's on your mind today?"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="saveMoodBtn" disabled>
+                        <i class="fas fa-save me-2"></i>Save Mood
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <script>
+        // Theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-bs-theme', currentTheme);
+        updateThemeIcon(currentTheme);
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-bs-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-bs-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+        
+        function updateThemeIcon(theme) {
+            const icon = themeToggle.querySelector('i');
+            if (theme === 'dark') {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('access_token');
+            localStorage.removeItem('user');
+            window.location.href = '/';
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 1000,
+                once: true
+            });
+            
+            // Check authentication
+            const token = localStorage.getItem('access_token');
+            if (!token) {
+                window.location.href = '/login';
+                return;
+            }
+            
+            // Set welcome message
+            updateWelcomeMessage();
+            
+            // Load dashboard data
+            loadDashboardData();
+            
+            // Load charts
+            loadCharts();
+            
+            // Load recent activity
+            loadRecentActivity();
+            
+            // Load achievements
+            loadAchievements();
+        });
+
+        // Update welcome message based on time
+        function updateWelcomeMessage() {
+            const hour = new Date().getHours();
+            const userData = localStorage.getItem('user');
+            const username = userData ? JSON.parse(userData).username : 'User';
+            
+            let greeting;
+            if (hour < 12) {
+                greeting = 'Good morning';
+            } else if (hour < 18) {
+                greeting = 'Good afternoon';
+            } else {
+                greeting = 'Good evening';
+            }
+            
+            document.getElementById('welcomeMessage').textContent = `${greeting}, ${username}!`;
+        }
+
+        // Show mood checkin modal
+        function showMoodCheckin() {
+            const modal = new bootstrap.Modal(document.getElementById('moodCheckinModal'));
+            modal.show();
+        }
+
+        // Export data function
+        function exportData() {
+            // Implementation for data export
+            alert('Export functionality will be implemented soon!');
+        }
+
+        // Show settings function
+        function showSettings() {
+            // Implementation for settings modal
+            alert('Settings functionality will be implemented soon!');
+        }
+    </script>
+</body>
+</html>
